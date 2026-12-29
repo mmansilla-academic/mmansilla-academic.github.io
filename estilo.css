@@ -1,15 +1,14 @@
-/* Colores: el primero de cada par es para el modo claro, el segundo para el oscuro. */
+/* Colores de todo el sitio. La página se ve siempre en esta versión oscura. */
 :root {
-  color-scheme: light dark;
-  --portada: light-dark(#f7cd46, #20204a);
-  --papel:   light-dark(#ffffff, #14142e);
-  --tinta:   light-dark(#1a1a3a, #f4f0e2);
-  --hilo:    light-dark(#2a35a8, #f7cd46);
-  --acento:  light-dark(#c92a1c, #ff8a73);
-  --linea:   light-dark(#1a1a3a, #6d6da3);
+  color-scheme: dark;
+  --portada: #20204a;  /* azul de la portada y de los bloques */
+  --papel:   #14142e;  /* fondo de las secciones */
+  --pie:     #0b0b1d;  /* fondo de Contacto */
+  --tinta:   #f4f0e2;  /* texto */
+  --hilo:    #ecd9ae;  /* crema de los dibujos y de los rótulos */
+  --acento:  #ff8a73;  /* controles, años y enlaces al pasar el mouse */
+  --linea:   #6d6da3;  /* líneas divisorias */
 }
-:root[data-theme=light] { color-scheme: light; }
-:root[data-theme=dark]  { color-scheme: dark; }
 
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; }
@@ -29,7 +28,7 @@ h3 { font-size: 21px; }
 p { max-width: 62ch; }
 a { color: inherit; text-underline-offset: 4px; }
 a:hover { color: var(--acento); }
-footer a:hover { color: #f7cd46; }
+footer a:hover { color: var(--hilo); }
 :focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
 
 /* Todas las franjas comparten los mismos márgenes laterales. */
@@ -70,7 +69,7 @@ ol p { max-width: none; }
 ol sub { font-size: .7em; line-height: 0; }
 ol a { display: inline-block; margin-left: 10px; }
 
-/* Materias: cada bloque amarillo es un enlace a la página de la materia */
+/* Materias: cada bloque azul es un enlace a la página de la materia */
 .cursos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 20px; }
 .cursos a { display: grid; gap: 12px; align-content: start; min-height: 180px; padding: 24px; background: var(--portada); text-decoration: none; }
 .cursos a:hover { color: inherit; }
@@ -107,14 +106,14 @@ ol a { display: inline-block; margin-left: 10px; }
 .video use { fill: var(--hilo); }
 .video .fondo { opacity: .3; }
 .video circle { fill: var(--acento); }
-.video .play { fill: light-dark(#fff, #14142e); }
+.video .play { fill: var(--papel); }
 .video span { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .video:hover span { color: var(--acento); }
 
 /* Contacto */
-footer { background: light-dark(#1a1a3a, #0b0b1d); color: #fff; }
+footer { background: var(--pie); color: #fff; }
 footer dl { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 24px; margin-top: 28px; }
-dt { color: #f7cd46; }
+dt { color: var(--hilo); }
 dd { font-size: 19px; overflow-wrap: anywhere; }
 
 /* Pantallas medianas y celulares */
