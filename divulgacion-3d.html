@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Máquina de fractales en R³</title>
+<meta name="claude:search" content="Máquina de fractales interactiva en el espacio. Se elige cuántas transformaciones de R³ usar, se definen arrastrando tres flechas y un punto, o escribiendo la matriz, y se ven en vivo el punto fijo en 3D, que se puede girar, y la fórmula de su dimensión. Fondo azul oscuro con dibujos crema. También: IFS en 3D, esponja de Menger, atractor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700&family=STIX+Two+Text:ital@0;1&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="maquina.css">
+</head>
+<body class="espacio">
+
+<header class="corta">
+  <nav aria-label="Secciones">
+    <a href="index.html#investigacion">Investigación</a>
+    <a href="index.html#publicaciones">Publicaciones</a>
+    <a href="index.html#docencia">Docencia</a>
+    <a href="index.html#divulgacion">Divulgación</a>
+    <a href="index.html#contacto">Contacto</a>
+    <a class="idioma" href="en/divulgacion-3d.html" lang="en" hreflang="en">English</a>
+  </nav>
+  <div class="entrada">
+    <p><a href="divulgacion.html">Divulgación</a></p>
+    <h1>La máquina en R³</h1>
+    <p>La misma máquina de fractales, ahora con figuras del espacio.</p>
+  </div>
+</header>
+
+<main>
+  <section id="maquina">
+    <h2>Armá un fractal en 3D</h2>
+    <p>Cada transformación es T(x) = Ax + b. Las tres flechas son las columnas de A y salen del punto b. Podés arrastrarlas o escribir los números. Las flechas se pegan a su propia recta y a las paralelas a los ejes. Para girar la vista, arrastrá el fondo de cualquier dibujo.</p>
+    <p style="margin-top: 10px"><a href="divulgacion.html">Ir a la versión en el plano</a></p>
+
+    <div class="mandos">
+      <div class="fila">
+        <span>Transformaciones</span>
+        <button type="button" id="menos" aria-label="Sacar una transformación">−</button>
+        <output id="cantidad" aria-label="Transformaciones">4</output>
+        <button type="button" id="mas" aria-label="Agregar una transformación">+</button>
+        <button type="button" id="cero">Empezar de cero</button>
+        <label class="elegir"><input type="checkbox" id="semejanzas"> Solo semejanzas</label>
+      </div>
+      <div class="fila"><span>Ejemplos</span><button type="button" data-ejemplo="tetraedro">Tetraedro de Sierpiński</button><button type="button" data-ejemplo="octaedro">Octaedro</button><button type="button" data-ejemplo="esponja">Esponja de Menger</button><button type="button" data-ejemplo="cantor">Polvo de Cantor</button><button type="button" data-ejemplo="helecho">Helecho</button><button type="button" data-ejemplo="arbol">Árbol</button></div>
+    </div>
+
+    <div class="taller">
+      <div id="paneles"></div>
+      <div class="salida">
+        <canvas id="resultado" width="600" height="600" role="img" aria-label="Resultado de la máquina en 3D. Se gira con las flechas del teclado" aria-describedby="estado" tabindex="0"></canvas>
+        <div class="vista">
+          <label class="zoom" for="zoom">Acercar<input id="zoom" type="range" min="1" max="6" step="0.05" value="1"></label>
+          <label class="elegir"><input type="checkbox" id="girar"> Girar solo</label>
+        </div>
+        <output id="dim"></output>
+        <p id="estado" role="status"></p>
+        <div class="pasos">
+          <div class="control">
+            <label for="paso">Paso 0</label>
+            <input id="paso" type="range" min="0" max="11" value="11">
+            <span>Punto fijo</span>
+            <button type="button" id="marcha">Poner en marcha</button>
+          </div>
+          <div class="fila" role="radiogroup" aria-label="Figura inicial"><span>Figura inicial</span><label><input type="radio" name="figura" value="cubo" checked> Cubo</label><label><input type="radio" name="figura" value="tetraedro"> Tetraedro</label><label><input type="radio" name="figura" value="esfera"> Esfera</label><label><input type="radio" name="figura" value="letra"> Letra F</label></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Por qué aparece un fractal</h2>
+    <div class="explicacion">
+      <p class="cuenta">F(K) = T₁(K) ∪ T₂(K) ∪ … ∪ T<sub>N</sub>(K)</p>
+      <p>Eso es una vuelta de la máquina: entra una figura K y sale la unión de sus copias. Después, lo que salió vuelve a entrar.</p>
+      <p>Si todas las transformaciones achican las distancias, las vueltas se acercan a una única figura que la máquina ya no cambia, es decir, F(K) = K. Es el punto fijo, y no depende de la figura inicial: probá cambiar el cubo por la letra F y volver a poner la máquina en marcha.</p>
+      <p>Una transformación lineal siempre deja quieto el origen. Por eso, si todas son lineales y achican, el punto fijo es solamente el origen. Para que aparezca un fractal hay que trasladar las copias, y para eso se mueve el punto b.</p>
+      <p><a href="https://youtu.be/pCfKsecM2kA">Ver el video “Una máquina de fractales” en YouTube</a></p>
+    </div>
+  </section>
+
+  <section id="dimension">
+    <h2>La dimensión del punto fijo</h2>
+    <div class="explicacion">
+      <div class="viva">
+        <output id="dim-corta"></output>
+        <div id="dim-cuenta"></div>
+        <p id="dim-texto"></p>
+      </div>
+      <p>La cuenta de arriba cambia con las flechas. Usa la dimensión de Hausdorff y llama K al punto fijo.</p>
+      <h3>Si todas son semejanzas</h3>
+      <p>Las tres flechas son perpendiculares entre sí y tienen el mismo largo r. La dimensión s se despeja de la ecuación de Moran:</p>
+      <p class="cuenta">r₁<sup>s</sup> + r₂<sup>s</sup> + … + r<sub>N</sub><sup>s</sup> = 1</p>
+      <p class="cuenta">r<sub>i</sub> = |det A<sub>i</sub>|<sup>1/3</sup></p>
+      <p>La única diferencia con el plano es la raíz cúbica: una semejanza de razón r multiplica las áreas por r², pero los volúmenes por r³. Si las N razones son iguales, vuelve a quedar s = log N / log(1/r). La dimensión de K es s si se cumple la condición de abierto. Si no, solo se sabe que no es mayor.</p>
+      <p>Compará dos ejemplos. El tetraedro de Sierpiński tiene 4 copias de razón 1/2, así que su dimensión es log 4 / log 2 = 2, la misma que la de una superficie. El polvo de Cantor tiene 8 copias de razón 1/3 y su dimensión es log 8 / log 3 ≈ 1,89, la misma que la de la alfombra de Sierpiński.</p>
+      <h3>Si alguna deforma las figuras</h3>
+      <p>Ahora hay tres valores singulares σ₁ ≥ σ₂ ≥ σ₃, los semiejes del elipsoide en el que se convierte la esfera unitaria. En lugar de r<sup>s</sup> se usa:</p>
+      <p class="cuenta">φ<sup>s</sup>(A) = σ₁<sup>s</sup> si 0 ≤ s ≤ 1<br>φ<sup>s</sup>(A) = σ₁ σ₂<sup>s−1</sup> si 1 ≤ s ≤ 2<br>φ<sup>s</sup>(A) = σ₁ σ₂ σ₃<sup>s−2</sup> si 2 ≤ s ≤ 3</p>
+      <p>La suma de φ<sup>s</sup> sobre todas las composiciones de k transformaciones, igualada a 1, da una cota superior de la dimensión. Cuando k crece, las cotas tienden a la dimensión de afinidad de Falconer.</p>
+      <p>Los puntos b no aparecen en ninguna de estas ecuaciones, pero deciden si las copias se superponen.</p>
+    </div>
+  </section>
+</main>
+
+<footer id="contacto">
+  <h2>Contacto</h2>
+  <dl>
+    <div><dt>Correo</dt><dd><a href="mailto:mmansilla@dm.uba.ar">mmansilla@dm.uba.ar</a></dd></div>
+  </dl>
+</footer>
+
+<script src="maquina3d.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Fractal machine in R³</title>
+<meta name="claude:search" content="Interactive fractal machine in space. Choose how many transformations of R³ to use, define them by dragging three arrows and a dot or by typing the matrix, and watch the fixed point in 3D, which can be rotated, and the formula for its dimension live. Dark blue with cream drawings. Also: 3D IFS, Menger sponge, attractor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700&family=STIX+Two+Text:ital@0;1&display=swap">
+<link rel="stylesheet" href="../estilo.css">
+<link rel="stylesheet" href="../maquina.css">
+</head>
+<body class="espacio">
+
+<header class="corta">
+  <nav aria-label="Sections">
+    <a href="index.html#investigacion">Research</a>
+    <a href="index.html#publicaciones">Publications</a>
+    <a href="index.html#docencia">Teaching</a>
+    <a href="index.html#divulgacion">Outreach</a>
+    <a href="index.html#contacto">Contact</a>
+    <a class="idioma" href="../divulgacion-3d.html" lang="es" hreflang="es">Español</a>
+  </nav>
+  <div class="entrada">
+    <p><a href="divulgacion.html">Outreach</a></p>
+    <h1>The machine in R³</h1>
+    <p>The same fractal machine, now with shapes in space.</p>
+  </div>
+</header>
+
+<main>
+  <section id="maquina">
+    <h2>Build a fractal in 3D</h2>
+    <p>Each transformation is T(x) = Ax + b. The three arrows are the columns of A and start from the dot b. You can drag them or type the numbers. Arrows snap to their own line and to lines parallel to the axes. To rotate the view, drag the background of any drawing.</p>
+    <p style="margin-top: 10px"><a href="divulgacion.html">Go to the version in the plane</a></p>
+
+    <div class="mandos">
+      <div class="fila">
+        <span>Transformations</span>
+        <button type="button" id="menos" aria-label="Remove a transformation">−</button>
+        <output id="cantidad" aria-label="Transformations">4</output>
+        <button type="button" id="mas" aria-label="Add a transformation">+</button>
+        <button type="button" id="cero">Start over</button>
+        <label class="elegir"><input type="checkbox" id="semejanzas"> Similarities only</label>
+      </div>
+      <div class="fila"><span>Examples</span><button type="button" data-ejemplo="tetraedro">Sierpiński tetrahedron</button><button type="button" data-ejemplo="octaedro">Octahedron</button><button type="button" data-ejemplo="esponja">Menger sponge</button><button type="button" data-ejemplo="cantor">Cantor dust</button><button type="button" data-ejemplo="helecho">Fern</button><button type="button" data-ejemplo="arbol">Tree</button></div>
+    </div>
+
+    <div class="taller">
+      <div id="paneles"></div>
+      <div class="salida">
+        <canvas id="resultado" width="600" height="600" role="img" aria-label="Output of the machine in 3D. Rotate it with the arrow keys" aria-describedby="estado" tabindex="0"></canvas>
+        <div class="vista">
+          <label class="zoom" for="zoom">Zoom<input id="zoom" type="range" min="1" max="6" step="0.05" value="1"></label>
+          <label class="elegir"><input type="checkbox" id="girar"> Spin</label>
+        </div>
+        <output id="dim"></output>
+        <p id="estado" role="status"></p>
+        <div class="pasos">
+          <div class="control">
+            <label for="paso">Step 0</label>
+            <input id="paso" type="range" min="0" max="11" value="11">
+            <span>Fixed point</span>
+            <button type="button" id="marcha">Run the machine</button>
+          </div>
+          <div class="fila" role="radiogroup" aria-label="Starting shape"><span>Starting shape</span><label><input type="radio" name="figura" value="cubo" checked> Cube</label><label><input type="radio" name="figura" value="tetraedro"> Tetrahedron</label><label><input type="radio" name="figura" value="esfera"> Sphere</label><label><input type="radio" name="figura" value="letra"> Letter F</label></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why a fractal appears</h2>
+    <div class="explicacion">
+      <p class="cuenta">F(K) = T₁(K) ∪ T₂(K) ∪ … ∪ T<sub>N</sub>(K)</p>
+      <p>That is one turn of the machine: a shape K goes in and the union of its copies comes out. Then whatever came out goes back in.</p>
+      <p>If every transformation shrinks distances, the turns approach a single shape that the machine no longer changes, that is, F(K) = K. It is the fixed point, and it does not depend on the starting shape: try swapping the cube for the letter F and running the machine again.</p>
+      <p>A linear transformation always leaves the origin in place. So if all of them are linear and shrink, the fixed point is just the origin. To get a fractal the copies have to be translated, which is what moving the dot b does.</p>
+      <p><a href="https://youtu.be/pCfKsecM2kA">Watch the video “Una máquina de fractales” on YouTube (in Spanish)</a></p>
+    </div>
+  </section>
+
+  <section id="dimension">
+    <h2>The dimension of the fixed point</h2>
+    <div class="explicacion">
+      <div class="viva">
+        <output id="dim-corta"></output>
+        <div id="dim-cuenta"></div>
+        <p id="dim-texto"></p>
+      </div>
+      <p>The computation above changes with the arrows. It refers to Hausdorff dimension and calls the fixed point K.</p>
+      <h3>If all are similarities</h3>
+      <p>The three arrows are perpendicular to each other and have the same length r. The dimension s is the solution of Moran’s equation:</p>
+      <p class="cuenta">r₁<sup>s</sup> + r₂<sup>s</sup> + … + r<sub>N</sub><sup>s</sup> = 1</p>
+      <p class="cuenta">r<sub>i</sub> = |det A<sub>i</sub>|<sup>1/3</sup></p>
+      <p>The only difference from the plane is the cube root: a similarity of ratio r multiplies areas by r², but volumes by r³. If the N ratios are equal, this again becomes s = log N / log(1/r). The dimension of K is s if the open set condition holds. Otherwise we only know that it is not larger.</p>
+      <p>Compare two examples. The Sierpiński tetrahedron has 4 copies of ratio 1/2, so its dimension is log 4 / log 2 = 2, the same as that of a surface. The Cantor dust has 8 copies of ratio 1/3 and its dimension is log 8 / log 3 ≈ 1.89, the same as that of the Sierpiński carpet.</p>
+      <h3>If some transformation distorts shapes</h3>
+      <p>Now there are three singular values σ₁ ≥ σ₂ ≥ σ₃, the semi-axes of the ellipsoid that the unit sphere becomes. Instead of r<sup>s</sup> we use:</p>
+      <p class="cuenta">φ<sup>s</sup>(A) = σ₁<sup>s</sup> if 0 ≤ s ≤ 1<br>φ<sup>s</sup>(A) = σ₁ σ₂<sup>s−1</sup> if 1 ≤ s ≤ 2<br>φ<sup>s</sup>(A) = σ₁ σ₂ σ₃<sup>s−2</sup> if 2 ≤ s ≤ 3</p>
+      <p>Setting the sum of φ<sup>s</sup> over all compositions of k transformations equal to 1 gives an upper bound for the dimension. As k grows, the bounds tend to Falconer’s affinity dimension.</p>
+      <p>The dots b appear in none of these equations, but they decide whether the copies overlap.</p>
+    </div>
+  </section>
+</main>
+
+<footer id="contacto">
+  <h2>Contact</h2>
+  <dl>
+    <div><dt>Email</dt><dd><a href="mailto:mmansilla@dm.uba.ar">mmansilla@dm.uba.ar</a></dd></div>
+  </dl>
+</footer>
+
+<script src="../maquina3d.js"></script>
+</body>
+</html>

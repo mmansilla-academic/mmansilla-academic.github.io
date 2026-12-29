@@ -83,3 +83,23 @@ path.e2 { stroke: var(--e2); fill: var(--e2); }
   #paneles { grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); }
   #paneles { order: 1; }
 }
+
+/* Versión en R³ */
+.espacio { --e3: #c9a4ff; }
+.espacio #resultado { cursor: grab; touch-action: none; }
+.espacio #resultado:active { cursor: grabbing; }
+.espacio #paneles { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
+.espacio .panel svg { cursor: grab; touch-action: pan-y; }
+.espacio .copia { fill: none; stroke-opacity: .45; }
+.guia { stroke: var(--tinta); stroke-width: 1.5; stroke-dasharray: 2 5; }
+path.e3 { stroke: var(--e3); fill: var(--e3); stroke-width: 5; stroke-linejoin: round; pointer-events: none; }
+.t3, .v3 { fill: var(--e3); color: var(--e3); }
+.manija.e3 circle:last-child { fill: var(--e3); }
+.matriz { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; text-align: center; font: italic 19px/1.2 "STIX Two Text", Georgia, serif; }
+.matriz input { height: 36px; padding: 0 2px; border: 1px solid var(--linea); border-radius: 0; background: var(--portada); color: var(--tinta); font: 16px/1 "Rethink Sans", system-ui, sans-serif; text-align: center; font-variant-numeric: tabular-nums; }
+.vista { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; }
+.vista .elegir { margin: 0; }
+.vista .zoom { display: flex; gap: 12px; align-items: center; flex: 1 1 180px; }
+@media (max-width: 760px) {
+  .espacio .panel svg { width: min(100%, 38vh); margin: auto; }
+}
