@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Divulgación</title>
+<meta name="claude:search" content="Página de divulgación matemática con una máquina de fractales interactiva. Se elige cuántas transformaciones del plano usar, se definen arrastrando flechas y se ven en vivo el punto fijo y la fórmula de su dimensión. Fondo azul oscuro con dibujos crema. También: sistema de funciones iteradas, IFS, atractor, juego del caos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700&family=STIX+Two+Text:ital@0;1&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="maquina.css">
+</head>
+<body>
+
+<header class="corta">
+  <nav aria-label="Secciones">
+    <a href="index.html#investigacion">Investigación</a>
+    <a href="index.html#publicaciones">Publicaciones</a>
+    <a href="index.html#docencia">Docencia</a>
+    <a href="index.html#divulgacion">Divulgación</a>
+    <a href="index.html#contacto">Contacto</a>
+    <a class="idioma" href="en/divulgacion.html" lang="en" hreflang="en">English</a>
+  </nav>
+  <div class="entrada">
+    <p><a href="index.html">Martín Mansilla</a></p>
+    <h1>Divulgación</h1>
+    <p>Matemática para mirar, mover y probar.</p>
+  </div>
+</header>
+
+<main>
+  <section id="maquina">
+    <h2>La máquina de fractales</h2>
+    <p>La máquina toma una figura, hace una copia con cada transformación y junta todas las copias. Mové las flechas para decidir adónde van e₁ y e₂. El punto b del que salen traslada la copia: T(x) = Ax + b, y las columnas de A son las flechas.</p>
+
+    <div class="mandos">
+      <div class="fila">
+        <span>Transformaciones</span>
+        <button type="button" id="menos" aria-label="Sacar una transformación">−</button>
+        <output id="cantidad" aria-label="Transformaciones">3</output>
+        <button type="button" id="mas" aria-label="Agregar una transformación">+</button>
+        <button type="button" id="cero">Empezar de cero</button>
+        <label class="elegir"><input type="checkbox" id="semejanzas"> Solo semejanzas</label>
+      </div>
+      <div class="fila"><span>Ejemplos</span><button type="button" data-ejemplo="sierpinski">Triángulo de Sierpiński</button><button type="button" data-ejemplo="koch">Curva de Koch</button><button type="button" data-ejemplo="dragon">Dragón</button><button type="button" data-ejemplo="helecho">Helecho</button><button type="button" data-ejemplo="arbol">Árbol</button><button type="button" data-ejemplo="alfombra">Alfombra</button></div>
+    </div>
+
+    <div class="taller">
+      <div id="paneles"></div>
+      <div class="salida">
+        <canvas id="resultado" width="600" height="600" role="img" aria-label="Resultado de la máquina" aria-describedby="estado"></canvas>
+        <output id="dim"></output>
+        <p id="estado" role="status"></p>
+        <div class="pasos">
+          <div class="control">
+            <label for="paso">Paso 0</label>
+            <input id="paso" type="range" min="0" max="11" value="11">
+            <span>Punto fijo</span>
+            <button type="button" id="marcha">Poner en marcha</button>
+          </div>
+          <div class="fila" role="radiogroup" aria-label="Figura inicial"><span>Figura inicial</span><label><input type="radio" name="figura" value="cuadrado" checked> Cuadrado</label><label><input type="radio" name="figura" value="triangulo"> Triángulo</label><label><input type="radio" name="figura" value="circulo"> Círculo</label><label><input type="radio" name="figura" value="letra"> Letra F</label></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Por qué aparece un fractal</h2>
+    <div class="explicacion">
+      <p class="cuenta">F(K) = T₁(K) ∪ T₂(K) ∪ … ∪ T<sub>N</sub>(K)</p>
+      <p>Eso es una vuelta de la máquina: entra una figura K y sale la unión de sus copias. Después, lo que salió vuelve a entrar.</p>
+      <p>Si todas las transformaciones achican las distancias, las vueltas se acercan a una única figura que la máquina ya no cambia, es decir, F(K) = K. Es el punto fijo, y no depende de la figura inicial: probá cambiar el cuadrado por la letra F y volver a poner la máquina en marcha.</p>
+      <p>Una transformación lineal siempre deja quieto el origen. Por eso, si todas son lineales y achican, el punto fijo es solamente el origen. Para que aparezca un fractal hay que trasladar las copias, y para eso se mueve el punto b.</p>
+      <p><a href="https://youtu.be/pCfKsecM2kA">Ver el video “Una máquina de fractales” en YouTube</a></p>
+    </div>
+  </section>
+
+  <section id="dimension">
+    <h2>La dimensión del punto fijo</h2>
+    <div class="explicacion">
+      <div class="viva">
+        <output id="dim-corta"></output>
+        <div id="dim-cuenta"></div>
+        <p id="dim-texto"></p>
+      </div>
+      <p>La cuenta de arriba cambia con las flechas. Usa la dimensión de Hausdorff y llama K al punto fijo.</p>
+      <h3>Si todas son semejanzas</h3>
+      <p>Una semejanza multiplica todas las distancias por el mismo número r. Pasa cuando las dos flechas son perpendiculares y tienen el mismo largo, y ese largo es r. La dimensión s se despeja de la ecuación de Moran:</p>
+      <p class="cuenta">r₁<sup>s</sup> + r₂<sup>s</sup> + … + r<sub>N</sub><sup>s</sup> = 1</p>
+      <p class="cuenta">r<sub>i</sub> = √|det A<sub>i</sub>|</p>
+      <p>Si las N razones son iguales, queda s = log N / log(1/r). Más copias o copias más grandes dan una dimensión mayor.</p>
+      <p>La dimensión de K es s si se cumple la condición de abierto: hay un abierto no vacío U tal que las copias T<sub>i</sub>(U) están adentro de U y no se cortan entre sí. Si no se cumple, solo se sabe que la dimensión no es mayor que s. En el ejemplo del dragón el programa no logra comprobarla, pero se sabe que K tiene interior y que su dimensión es 2.</p>
+      <h3>Si alguna deforma las figuras</h3>
+      <p>Una transformación afín puede achicar más en una dirección que en otra. Lo miden sus valores singulares σ₁ ≥ σ₂, que son los semiejes de la elipse en la que se convierte el círculo unitario. En lugar de r<sup>s</sup> se usa:</p>
+      <p class="cuenta">φ<sup>s</sup>(A) = σ₁<sup>s</sup> si 0 ≤ s ≤ 1<br>φ<sup>s</sup>(A) = σ₁ σ₂<sup>s−1</sup> si 1 ≤ s ≤ 2</p>
+      <p>La suma de φ<sup>s</sup> sobre todas las composiciones de k transformaciones, igualada a 1, da una cota superior de la dimensión. Cuando k crece, las cotas tienden a la dimensión de afinidad de Falconer.</p>
+      <h3>Qué papel tiene b</h3>
+      <p>Los puntos b no aparecen en ninguna de estas ecuaciones, pero deciden si las copias se superponen. Por eso pueden cambiar la dimensión de K sin cambiar s.</p>
+    </div>
+  </section>
+</main>
+
+<footer id="contacto">
+  <h2>Contacto</h2>
+  <dl>
+    <div><dt>Correo</dt><dd><a href="mailto:mmansilla@dm.uba.ar">mmansilla@dm.uba.ar</a></dd></div>
+  </dl>
+</footer>
+
+<script src="maquina.js"></script>
+</body>
+</html>

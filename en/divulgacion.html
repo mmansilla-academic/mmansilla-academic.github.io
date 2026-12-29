@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Outreach</title>
+<meta name="claude:search" content="Mathematics outreach page with an interactive fractal machine. Choose how many transformations of the plane to use, define them by dragging arrows and watch the fixed point and the formula for its dimension live. Dark blue with cream drawings. Also: iterated function system, IFS, attractor, chaos game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700&family=STIX+Two+Text:ital@0;1&display=swap">
+<link rel="stylesheet" href="../estilo.css">
+<link rel="stylesheet" href="../maquina.css">
+</head>
+<body>
+
+<header class="corta">
+  <nav aria-label="Sections">
+    <a href="index.html#investigacion">Research</a>
+    <a href="index.html#publicaciones">Publications</a>
+    <a href="index.html#docencia">Teaching</a>
+    <a href="index.html#divulgacion">Outreach</a>
+    <a href="index.html#contacto">Contact</a>
+    <a class="idioma" href="../divulgacion.html" lang="es" hreflang="es">Español</a>
+  </nav>
+  <div class="entrada">
+    <p><a href="index.html">Martín Mansilla</a></p>
+    <h1>Outreach</h1>
+    <p>Mathematics to look at, move and try out.</p>
+  </div>
+</header>
+
+<main>
+  <section id="maquina">
+    <h2>The fractal machine</h2>
+    <p>The machine takes a shape, makes one copy with each transformation and joins all the copies. Move the arrows to decide where e₁ and e₂ go. The dot b they start from translates the copy: T(x) = Ax + b, and the columns of A are the arrows.</p>
+
+    <div class="mandos">
+      <div class="fila">
+        <span>Transformations</span>
+        <button type="button" id="menos" aria-label="Remove a transformation">−</button>
+        <output id="cantidad" aria-label="Transformations">3</output>
+        <button type="button" id="mas" aria-label="Add a transformation">+</button>
+        <button type="button" id="cero">Start over</button>
+        <label class="elegir"><input type="checkbox" id="semejanzas"> Similarities only</label>
+      </div>
+      <div class="fila"><span>Examples</span><button type="button" data-ejemplo="sierpinski">Sierpiński triangle</button><button type="button" data-ejemplo="koch">Koch curve</button><button type="button" data-ejemplo="dragon">Dragon</button><button type="button" data-ejemplo="helecho">Fern</button><button type="button" data-ejemplo="arbol">Tree</button><button type="button" data-ejemplo="alfombra">Carpet</button></div>
+    </div>
+
+    <div class="taller">
+      <div id="paneles"></div>
+      <div class="salida">
+        <canvas id="resultado" width="600" height="600" role="img" aria-label="Output of the machine" aria-describedby="estado"></canvas>
+        <output id="dim"></output>
+        <p id="estado" role="status"></p>
+        <div class="pasos">
+          <div class="control">
+            <label for="paso">Step 0</label>
+            <input id="paso" type="range" min="0" max="11" value="11">
+            <span>Fixed point</span>
+            <button type="button" id="marcha">Run the machine</button>
+          </div>
+          <div class="fila" role="radiogroup" aria-label="Starting shape"><span>Starting shape</span><label><input type="radio" name="figura" value="cuadrado" checked> Square</label><label><input type="radio" name="figura" value="triangulo"> Triangle</label><label><input type="radio" name="figura" value="circulo"> Circle</label><label><input type="radio" name="figura" value="letra"> Letter F</label></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why a fractal appears</h2>
+    <div class="explicacion">
+      <p class="cuenta">F(K) = T₁(K) ∪ T₂(K) ∪ … ∪ T<sub>N</sub>(K)</p>
+      <p>That is one turn of the machine: a shape K goes in and the union of its copies comes out. Then whatever came out goes back in.</p>
+      <p>If every transformation shrinks distances, the turns approach a single shape that the machine no longer changes, that is, F(K) = K. It is the fixed point, and it does not depend on the starting shape: try swapping the square for the letter F and running the machine again.</p>
+      <p>A linear transformation always leaves the origin in place. So if all of them are linear and shrink, the fixed point is just the origin. To get a fractal the copies have to be translated, which is what moving the dot b does.</p>
+      <p><a href="https://youtu.be/pCfKsecM2kA">Watch the video “Una máquina de fractales” on YouTube (in Spanish)</a></p>
+    </div>
+  </section>
+
+  <section id="dimension">
+    <h2>The dimension of the fixed point</h2>
+    <div class="explicacion">
+      <div class="viva">
+        <output id="dim-corta"></output>
+        <div id="dim-cuenta"></div>
+        <p id="dim-texto"></p>
+      </div>
+      <p>The computation above changes with the arrows. It refers to Hausdorff dimension and calls the fixed point K.</p>
+      <h3>If all are similarities</h3>
+      <p>A similarity multiplies every distance by the same number r. This happens when the two arrows are perpendicular and equally long, and that length is r. The dimension s is the solution of Moran’s equation:</p>
+      <p class="cuenta">r₁<sup>s</sup> + r₂<sup>s</sup> + … + r<sub>N</sub><sup>s</sup> = 1</p>
+      <p class="cuenta">r<sub>i</sub> = √|det A<sub>i</sub>|</p>
+      <p>If the N ratios are equal, this becomes s = log N / log(1/r). More copies or larger copies give a larger dimension.</p>
+      <p>The dimension of K is s if the open set condition holds: there is a nonempty open set U such that the copies T<sub>i</sub>(U) lie inside U and do not meet each other. Otherwise we only know that the dimension is not larger than s. In the dragon example the program cannot verify it, but K is known to have interior and dimension 2.</p>
+      <h3>If some transformation distorts shapes</h3>
+      <p>An affine transformation can shrink more in one direction than in another. Its singular values σ₁ ≥ σ₂ measure this: they are the semi-axes of the ellipse that the unit circle becomes. Instead of r<sup>s</sup> we use:</p>
+      <p class="cuenta">φ<sup>s</sup>(A) = σ₁<sup>s</sup> if 0 ≤ s ≤ 1<br>φ<sup>s</sup>(A) = σ₁ σ₂<sup>s−1</sup> if 1 ≤ s ≤ 2</p>
+      <p>Setting the sum of φ<sup>s</sup> over all compositions of k transformations equal to 1 gives an upper bound for the dimension. As k grows, the bounds tend to Falconer’s affinity dimension.</p>
+      <h3>The role of b</h3>
+      <p>The dots b appear in none of these equations, but they decide whether the copies overlap. So they can change the dimension of K without changing s.</p>
+    </div>
+  </section>
+</main>
+
+<footer id="contacto">
+  <h2>Contact</h2>
+  <dl>
+    <div><dt>Email</dt><dd><a href="mailto:mmansilla@dm.uba.ar">mmansilla@dm.uba.ar</a></dd></div>
+  </dl>
+</footer>
+
+<script src="../maquina.js"></script>
+</body>
+</html>
